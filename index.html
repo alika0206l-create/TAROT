@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Таро — Мистический Проводник</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- 1. ПОДКЛ SDK ТЕЛЕГРАМА (Чтобы работали Звезды и интерфейс приложения) -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+    <!-- Экран 1: Главное меню -->
+    <div id="screen-main-menu" class="app-screen">
+        <div class="menu-container">
+            <button class="menu-btn">КАРТА ДНЯ</button>
+            <button class="menu-btn">КАРТА НЕДЕЛИ</button>
+            <button class="menu-btn">СОВЕТ И ПРЕДУПРЕЖДЕНИЕ</button>
+            <button class="menu-btn">ЛЮБОВЬ И ОТНОШЕНИЯ</button>
+            <button class="menu-btn">КАРЬЕРА И ФИНАНСЫ</button>
+        </div>
+    </div>
+
+    <!-- Экран 2: Подменю категорий -->
+    <div id="screen-submenu" class="app-screen" style="display: none;">
+        <h2 id="submenu-title">Название категории</h2>
+        <div id="submenu-buttons" class="menu-container"></div>
+        <button class="back-btn">⬅ Назад</button>
+    </div>
+
+    <!-- Экран 3: Выбор вопроса -->
+    <div id="screen-questions" class="app-screen" style="display: none;">
+        <h2 id="questions-title">Выберите вопрос:</h2>
+        <div id="questions-buttons" class="menu-container"></div>
+        <button class="back-btn">⬅ Назад</button>
+    </div>
+
+    <!-- Экран 4: Рубашки карт (Сетка выбора) -->
+    <div id="screen-cards-selection" class="app-screen" style="display: none;">
+        <h2 id="cards-instruction">Доверьтесь интуиции и выберите карту:</h2>
+        <div class="cards-grid">
+            <img src="images/rubashka.png" alt="Рубашка карты" class="card-back-item">
+            <img src="images/rubashka.png" alt="Рубашка карты" class="card-back-item">
+            <img src="images/rubashka.png" alt="Рубашка карты" class="card-back-item">
+            <img src="images/rubashka.png" alt="Рубашка карты" class="card-back-item">
+            <img src="images/rubashka.png" alt="Рубашка карты" class="card-back-item">
+            <img src="images/rubashka.png" alt="Рубашка карты" class="card-back-item">
+            <img src="images/rubashka.png" alt="Рубашка карты" class="card-back-item">
+            <img src="images/rubashka.png" alt="Рубашка карты" class="card-back-item">
+            <img src="images/rubashka.png" alt="Рубашка карты" class="card-back-item">
+            <img src="images/rubashka.png" alt="Рубашка карты" class="card-back-item">
+            <img src="images/rubashka.png" alt="Рубашка карты" class="card-back-item">
+            <img src="images/rubashka.png" alt="Рубашка карты" class="card-back-item">
+            <img src="images/rubashka.png" alt="Рубашка карты" class="card-back-item">
+            <img src="images/rubashka.png" alt="Рубашка карты" class="card-back-item">
+            <img src="images/rubashka.png" alt="Рубашка карты" class="card-back-item">
+            <img src="images/rubashka.png" alt="Рубашка карты" class="card-back-item">
+            <img src="images/rubashka.png" alt="Рубашка карты" class="card-back-item">
+            <img src="images/rubashka.png" alt="Рубашка карты" class="card-back-item">
+            <img src="images/rubashka.png" alt="Рубашка карты" class="card-back-item">
+            <img src="images/rubashka.png" alt="Рубашка карты" class="card-back-item">
+            <img src="images/rubashka.png" alt="Рубашка карты" class="card-back-item">
+            <img src="images/rubashka.png" alt="Рубашка карты" class="card-back-item">
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. НАЧАЛО НОВОГО ЭКРАНА ОПЛАТЫ (ЗВЕЗДЫ)    -->
+    <!-- ========================================== -->
+    <div id="screen-payment" class="app-screen" style="display: none;">
+        <div class="top-bar">
+            <button class="home-btn-top">Меню ☰</button>
+        </div>
+        <div class="menu-container" style="text-align: center; margin-top: 40px; padding: 20px;">
+            <h2 style="color: #fff; margin-bottom: 20px;">🔮 Лимит бесплатных вопросов на сегодня исчерпан</h2>
+            <p style="color: #ccc; margin-bottom: 30px;">Но вы можете продолжить гадание, выбрав один из вариантов:</p>
+            
+            <!-- Вариант 1: Разовый вопрос -->
+            <button id="pay-single-btn" class="menu-btn" style="margin-bottom: 15px; background: linear-gradient(45deg, #1d2671, #c33764);">
+                Задать этот вопрос — 20 ⭐️
+            </button>
+            
+            <!-- Вариант 2: Безлимит -->
+            <button id="pay-daily-btn" class="menu-btn" style="background: linear-gradient(45deg, #8a2387, #e94057, #f27121);">
+                Безлимит на весь день — 60 ⭐️
+            </button>
+        </div>
+    </div>
+    <!-- ========================================== -->
+    <!-- КОНЕЦ ЭКРАНА ОПЛАТЫ                        -->
+    <!-- ========================================== -->
+
+    <!-- Экран 5: Результат для одной карты -->
+    <div id="screen-result-single" class="app-screen" style="display: none;">
+        <div class="top-bar">
+            <button class="home-btn-top">Меню ☰</button>
+        </div>
+        <div class="result-scroll-content">
+            <div class="card-center-zone">
+                <img src="images/00-the-fool.avif" alt="Выпавшая карта" class="final-card-center">
+            </div>
+            <div class="text-bottom-zone">
+                <h3 id="single-card-title">Название Карты</h3>
+                <div id="txt-interpretation" class="interpretation-html-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Экран 6: Результат "Совет и Предупреждение" (Две карты) -->
+    <div id="screen-result-double" class="app-screen" style="display: none;">
+        <div class="top-bar">
+            <button class="home-btn-top">Меню ☰</button>
+        </div>
+        <div class="result-scroll-content">
+            <h2 style="text-align: center; margin-top: 10px;">Совет и Предупреждение</h2>
+            <div class="double-result-container">
+                <div class="double-block" style="margin-bottom: 30px;">
+                    <div class="card-center-zone">
+                        <img src="images/00-the-fool.avif" alt="Карта Совета" id="double-card-img-advice" class="final-card-center">
+                    </div>
+                    <div class="text-bottom-zone">
+                        <h3>СОВЕТ: <span id="double-card-title-advice">Название карты</span></h3>
+                        <div id="advice-slot"></div>
+                    </div>
+                </div>
+                <div class="double-block">
+                    <div class="card-center-zone">
+                        <img src="images/00-the-fool.avif" alt="Карта Предупреждения" id="double-card-img-warning" class="final-card-center">
+                    </div>
+                    <div class="text-bottom-zone">
+                        <h3>ПРЕДУПРЕЖДЕНИЕ: <span id="double-card-title-warning">Название карты</span></h3>
+                        <div id="warning-slot"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Подключение главного JS-файла логики -->
+    <script src="script.js"></script>
+</body>
+</html>
